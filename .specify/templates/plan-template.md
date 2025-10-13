@@ -17,21 +17,34 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
+**Language/Version**: Rust (stable channel - check `rustc --version`)
+**Primary Dependencies**: [e.g., tokio (async runtime), serde (serialization), clap (CLI) or NEEDS CLARIFICATION]
+**Storage**: [if applicable, e.g., SQLite (rusqlite), PostgreSQL (diesel/sqlx), files (std::fs) or N/A]
+**Testing**: cargo test (unit/integration), cargo clippy (linting), cargo bench (criterion)
+**Target Platform**: [e.g., Linux/Windows/macOS desktop, WASM browser, embedded or NEEDS CLARIFICATION]
+**Project Type**: [single/web/mobile - determines source structure]
+**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Verify compliance with [constitution.md](.specify/memory/constitution.md):
+
+- [ ] **Single Responsibility**: Each module/component has one clear purpose
+- [ ] **Interface Segregation**: Traits are narrow and focused; no forced dependencies
+- [ ] **Open/Closed**: Design includes extension points (traits, generics)
+- [ ] **Liskov Substitution**: Trait contracts are clear and honored
+- [ ] **Rust Idioms**: Ownership model respected, idiomatic patterns used
+- [ ] **Modular Architecture**: Clear module boundaries, minimal coupling
+- [ ] **Testing**: Test strategy defined (unit, integration, property-based)
+- [ ] **Documentation**: Public APIs documented, ADRs for key decisions
+- [ ] **Error Handling**: Custom error types planned, proper propagation
+- [ ] **Dependencies**: Minimal, justified, and documented
+
+*Any violations MUST be justified in Complexity Tracking section below.*
 
 ## Project Structure
 
@@ -56,39 +69,50 @@ specs/[###-feature]/
 -->
 
 ```
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
+# [REMOVE IF UNUSED] Option 1: Single Rust project (DEFAULT)
 src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+├── main.rs or lib.rs          # Binary entry point or library root
+├── domain/                     # Core business logic (domain models, traits)
+├── application/                # Use cases, orchestration
+├── infrastructure/             # External adapters (DB, file I/O, HTTP clients)
+└── ui/ or cli/                 # User interface (GUI or CLI)
 
 tests/
-├── contract/
-├── integration/
-└── unit/
+├── integration/                # Integration tests (in tests/ dir per Rust convention)
+└── common/                     # Shared test utilities
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
+Cargo.toml                      # Dependencies and project metadata
+Cargo.lock                      # Locked dependency versions
+
+# [REMOVE IF UNUSED] Option 2: Rust workspace (multi-crate project)
+Cargo.toml                      # Workspace definition
+crates/
+├── core/                       # Core domain crate
+│   ├── src/
+│   └── Cargo.toml
+├── api/                        # API/backend crate
+│   ├── src/
+│   └── Cargo.toml
+└── cli/                        # CLI binary crate
+    ├── src/
+    └── Cargo.toml
+
+# [REMOVE IF UNUSED] Option 3: Web application (Rust backend + frontend)
 backend/
 ├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
+│   ├── main.rs
+│   ├── domain/
+│   ├── application/
+│   └── infrastructure/
+├── tests/
+└── Cargo.toml
 
 frontend/
 ├── src/
 │   ├── components/
 │   ├── pages/
 │   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+└── [package.json or similar depending on frontend tech]
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real
@@ -98,7 +122,12 @@ directories captured above]
 
 *Fill ONLY if Constitution Check has violations that must be justified*
 
-| Violation | Why Needed | Simpler Alternative Rejected Because |
-|-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| Principle Violation | Why Needed | Simpler Alternative Rejected Because |
+|---------------------|------------|-------------------------------------|
+| [e.g., Single Responsibility] | [specific reason] | [why focused design insufficient] |
+| [e.g., Modular Architecture] | [specific reason] | [why simpler structure insufficient] |
+
+Common justifiable violations:
+- Performance-critical code requiring unsafe blocks (document safety invariants)
+- Tight coupling for optimization (must benchmark to justify)
+- Complex abstractions for extensibility (must show concrete extension scenarios)

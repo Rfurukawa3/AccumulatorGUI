@@ -16,10 +16,12 @@ description: "Task list template for feature implementation"
 - **[Story]**: Which user story this task belongs to (e.g., US1, US2, US3)
 - Include exact file paths in descriptions
 
-## Path Conventions
-- **Single project**: `src/`, `tests/` at repository root
-- **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
+## Path Conventions (Rust-specific)
+- **Single project**: `src/` (with `main.rs` or `lib.rs`), `tests/` at repository root
+- **Workspace**: `crates/[crate-name]/src/`, each with its own `Cargo.toml`
+- **Web app**: `backend/src/` (Rust), `frontend/src/` (may be non-Rust)
+- Unit tests: In same file as implementation (`#[cfg(test)] mod tests`)
+- Integration tests: `tests/*.rs` files at project root
 - Paths shown below assume single project - adjust based on plan.md structure
 
 <!-- 
@@ -45,9 +47,10 @@ description: "Task list template for feature implementation"
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create project structure per implementation plan (cargo new or cargo init)
+- [ ] T002 Configure Cargo.toml with dependencies (per plan.md Technical Context)
+- [ ] T003 [P] Setup rustfmt.toml and clippy configuration
+- [ ] T004 [P] Create .gitignore for Rust (target/, Cargo.lock for libraries)
 
 ---
 
@@ -59,12 +62,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T005 Define custom error types (enum) in src/error.rs
+- [ ] T006 [P] Implement logging setup (e.g., tracing or env_logger)
+- [ ] T007 [P] Setup configuration management (e.g., config crate or clap for CLI)
+- [ ] T008 Create core domain traits in src/domain/traits.rs
+- [ ] T009 Setup database connection pool (if applicable, e.g., sqlx or diesel)
+- [ ] T010 Implement base repository/adapter traits (if applicable)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -80,17 +83,19 @@ Examples of foundational tasks (adjust based on your project):
 
 **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T011 [P] [US1] Integration test for [user journey] in tests/[feature]_integration.rs
+- [ ] T012 [P] [US1] Unit test stubs in src/[module].rs #[cfg(test)] mod tests
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
-- [ ] T016 [US1] Add validation and error handling
-- [ ] T017 [US1] Add logging for user story 1 operations
+- [ ] T013 [P] [US1] Define [Entity1] struct/enum in src/domain/[entity1].rs
+- [ ] T014 [P] [US1] Define [Entity2] struct/enum in src/domain/[entity2].rs
+- [ ] T015 [P] [US1] Implement [Trait] for [Entity1] in src/domain/[entity1].rs
+- [ ] T016 [US1] Implement [Service] use case in src/application/[service].rs
+- [ ] T017 [US1] Implement [Adapter/Repository] in src/infrastructure/[adapter].rs
+- [ ] T018 [US1] Add error handling (custom Result types) and validation
+- [ ] T019 [US1] Add tracing/logging spans for observability
+- [ ] T020 [US1] Document public APIs with /// doc comments
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
@@ -147,12 +152,15 @@ Examples of foundational tasks (adjust based on your project):
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
+- [ ] TXXX [P] Run cargo clippy --all-targets --all-features and fix warnings
+- [ ] TXXX [P] Run cargo fmt to format all code
+- [ ] TXXX Generate API documentation with cargo doc
+- [ ] TXXX [P] Add property-based tests with proptest (if applicable)
+- [ ] TXXX Performance profiling and optimization (cargo bench)
+- [ ] TXXX [P] Security audit with cargo audit
+- [ ] TXXX Verify all public APIs have doc comments (cargo doc --no-deps)
 - [ ] TXXX Run quickstart.md validation
+- [ ] TXXX Final integration test run: cargo test --all-features
 
 ---
 
