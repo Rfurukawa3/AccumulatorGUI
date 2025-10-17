@@ -18,11 +18,11 @@
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Initialize Rust project: run `cargo init --name accumulator_gui` in repository root if Cargo.toml doesn't exist
-- [ ] T002 Configure Cargo.toml with dependencies: egui = "0.27", eframe = "0.27" (with default_fonts feature), chrono = "0.4"
-- [ ] T003 [P] Create project directory structure: src/domain/, src/state/ subdirectories
-- [ ] T004 [P] Create module files: src/domain/mod.rs, src/state/mod.rs
-- [ ] T005 [P] Setup .gitignore for Rust: add target/, Cargo.lock (if library), .DS_Store, etc.
+- [X] T001 Initialize Rust project: run `cargo init --name accumulator_gui` in repository root if Cargo.toml doesn't exist
+- [X] T002 Configure Cargo.toml with dependencies: egui = "0.27", eframe = "0.27" (with default_fonts feature), chrono = "0.4"
+- [X] T003 [P] Create project directory structure: src/domain/, src/state/ subdirectories
+- [X] T004 [P] Create module files: src/domain/mod.rs, src/state/mod.rs
+- [X] T005 [P] Setup .gitignore for Rust: add target/, Cargo.Lock (if library), .DS_Store, etc.
 
 ---
 
@@ -32,27 +32,27 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T006 [P] Define ValidationError enum in src/domain/error.rs with variants: EmptyInput, InvalidInteger(String), IntegerOutOfRange(String), EntryNotFound(usize)
-- [ ] T007 [P] Implement Display trait for ValidationError in src/domain/error.rs with Japanese error messages
-- [ ] T008 [P] Implement std::error::Error trait for ValidationError in src/domain/error.rs
-- [ ] T009 [P] Define AdditionEntry struct in src/domain/entry.rs with fields: id (usize), value (i64), timestamp (DateTime<Local>)
-- [ ] T010 [P] Implement AdditionEntry::new(id, value) constructor in src/domain/entry.rs
-- [ ] T011 [P] Implement AdditionEntry::formatted_timestamp() method in src/domain/entry.rs returning "YYYY-MM-DD HH:MM:SS" format
-- [ ] T012 [P] Implement AdditionEntry::display() method in src/domain/entry.rs for UI display
-- [ ] T013 Define Accumulator struct in src/domain/accumulator.rs with fields: entries (Vec<AdditionEntry>), next_id (usize)
-- [ ] T014 Implement Accumulator::new() constructor in src/domain/accumulator.rs
-- [ ] T015 Implement Accumulator::add(value: i64) method in src/domain/accumulator.rs with overflow detection using checked_add
-- [ ] T016 Implement Accumulator::delete(id: usize) method in src/domain/accumulator.rs
-- [ ] T017 Implement Accumulator::reset() method in src/domain/accumulator.rs
-- [ ] T018 Implement Accumulator::total() method in src/domain/accumulator.rs (sum of all entry values)
-- [ ] T019 Implement Accumulator::entries() method in src/domain/accumulator.rs returning &[AdditionEntry]
-- [ ] T020 Implement Accumulator::entries_descending() method in src/domain/accumulator.rs for reverse chronological display
-- [ ] T021 Implement Accumulator::has_data() method in src/domain/accumulator.rs
-- [ ] T022 Update src/domain/mod.rs to export all domain types: pub use entry::AdditionEntry; pub use accumulator::Accumulator; pub use error::ValidationError;
-- [ ] T023 Define AppState struct in src/state/app_state.rs with fields: accumulator, input_text, error_message, selected_entry_id, show_reset_confirmation
-- [ ] T024 Implement AppState::new() constructor in src/state/app_state.rs
-- [ ] T025 Implement AppState::parse_input() private method in src/state/app_state.rs for input validation
-- [ ] T026 Update src/state/mod.rs to export AppState: pub use app_state::AppState;
+- [X] T006 [P] Define ValidationError enum in src/domain/error.rs with variants: EmptyInput, InvalidInteger(String), IntegerOutOfRange(String), EntryNotFound(usize)
+- [X] T007 [P] Implement Display trait for ValidationError in src/domain/error.rs with Japanese error messages
+- [X] T008 [P] Implement std::error::Error trait for ValidationError in src/domain/error.rs
+- [X] T009 [P] Define AdditionEntry struct in src/domain/entry.rs with fields: id (usize), value (i64), timestamp (DateTime<Local>)
+- [X] T010 [P] Implement AdditionEntry::new(id, value) constructor in src/domain/entry.rs
+- [X] T011 [P] Implement AdditionEntry::formatted_timestamp() method in src/domain/entry.rs returning "YYYY-MM-DD HH:MM:SS" format
+- [X] T012 [P] Implement AdditionEntry::display() method in src/domain/entry.rs for UI display
+- [X] T013 Define Accumulator struct in src/domain/accumulator.rs with fields: entries (Vec<AdditionEntry>), next_id (usize)
+- [X] T014 Implement Accumulator::new() constructor in src/domain/accumulator.rs
+- [X] T015 Implement Accumulator::add(value: i64) method in src/domain/accumulator.rs with overflow detection using checked_add
+- [X] T016 Implement Accumulator::delete(id: usize) method in src/domain/accumulator.rs
+- [X] T017 Implement Accumulator::reset() method in src/domain/accumulator.rs
+- [X] T018 Implement Accumulator::total() method in src/domain/accumulator.rs (sum of all entry values)
+- [X] T019 Implement Accumulator::entries() method in src/domain/accumulator.rs returning &[AdditionEntry]
+- [X] T020 Implement Accumulator::entries_descending() method in src/domain/accumulator.rs for reverse chronological display
+- [X] T021 Implement Accumulator::has_data() method in src/domain/accumulator.rs
+- [X] T022 Update src/domain/mod.rs to export all domain types: pub use entry::AdditionEntry; pub use accumulator::Accumulator; pub use error::ValidationError;
+- [X] T023 Define AppState struct in src/state/app_state.rs with fields: accumulator, input_text, error_message, selected_entry_id, show_reset_confirmation
+- [X] T024 Implement AppState::new() constructor in src/state/app_state.rs
+- [X] T025 Implement AppState::parse_input() private method in src/state/app_state.rs for input validation
+- [X] T026 Update src/state/mod.rs to export AppState: pub use app_state::AppState;
 
 **Checkpoint**: Foundation ready - user story implementation can now begin
 
@@ -66,20 +66,20 @@
 
 ### Implementation for User Story 1
 
-- [ ] T027 [US1] Implement AppState::add_from_input() method in src/state/app_state.rs that parses input, calls accumulator.add(), clears input on success, sets error_message on failure
-- [ ] T028 [US1] Create src/app.rs with App struct containing state: AppState field
-- [ ] T029 [US1] Implement App::new() constructor in src/app.rs initializing AppState
-- [ ] T030 [US1] Implement eframe::App trait for App in src/app.rs with update() method
-- [ ] T031 [US1] In App::update(), render CentralPanel with vertical layout in src/app.rs
-- [ ] T032 [US1] Add heading "数値加算器 (Accumulator)" in src/app.rs
-- [ ] T033 [US1] Add separator and spacing in src/app.rs
-- [ ] T034 [US1] Render total display with label "合計: {total}" using larger font in src/app.rs
-- [ ] T035 [US1] Add horizontal layout for input field and Add button in src/app.rs
-- [ ] T036 [US1] Implement text input field bound to state.input_text with label "数値を入力:" in src/app.rs
-- [ ] T037 [US1] Implement "Add" button that calls state.add_from_input() on click in src/app.rs
-- [ ] T038 [US1] Implement error message display below input (red text if error_message.is_some()) in src/app.rs
-- [ ] T039 [US1] Create src/main.rs with main() function that runs eframe::run_native with NativeOptions (window size 400x600)
-- [ ] T040 [US1] Update src/main.rs to import App and set window title to "数値加算器"
+- [X] T027 [US1] Implement AppState::add_from_input() method in src/state/app_state.rs that parses input, calls accumulator.add(), clears input on success, sets error_message on failure
+- [X] T028 [US1] Create src/app.rs with App struct containing state: AppState field
+- [X] T029 [US1] Implement App::new() constructor in src/app.rs initializing AppState
+- [X] T030 [US1] Implement eframe::App trait for App in src/app.rs with update() method
+- [X] T031 [US1] In App::update(), render CentralPanel with vertical layout in src/app.rs
+- [X] T032 [US1] Add heading "数値加算器 (Accumulator)" in src/app.rs
+- [X] T033 [US1] Add separator and spacing in src/app.rs
+- [X] T034 [US1] Render total display with label "合計: {total}" using larger font in src/app.rs
+- [X] T035 [US1] Add horizontal layout for input field and Add button in src/app.rs
+- [X] T036 [US1] Implement text input field bound to state.input_text with label "数値を入力:" in src/app.rs
+- [X] T037 [US1] Implement "Add" button that calls state.add_from_input() on click in src/app.rs
+- [X] T038 [US1] Implement error message display below input (red text if error_message.is_some()) in src/app.rs
+- [X] T039 [US1] Create src/main.rs with main() function that runs eframe::run_native with NativeOptions (window size 400x600)
+- [X] T040 [US1] Update src/main.rs to import App and set window title to "数値加算器"
 
 **Checkpoint**: At this point, User Story 1 is fully functional - users can add numbers and see the total
 
@@ -93,11 +93,11 @@
 
 ### Implementation for User Story 2
 
-- [ ] T041 [US2] Add separator and "加算履歴:" heading in src/app.rs after the input section
-- [ ] T042 [US2] Create ScrollArea for log entries in src/app.rs with max height constraint
-- [ ] T043 [US2] Iterate over state.accumulator.entries_descending() in src/app.rs
-- [ ] T044 [US2] For each entry, render as label using entry.display() format in src/app.rs
-- [ ] T045 [US2] Handle empty log case with placeholder text "（履歴なし）" in src/app.rs
+- [X] T041 [US2] Add separator and "加算履歴:" heading in src/app.rs after the input section
+- [X] T042 [US2] Create ScrollArea for log entries in src/app.rs with max height constraint
+- [X] T043 [US2] Iterate over state.accumulator.entries_descending() in src/app.rs
+- [X] T044 [US2] For each entry, render as label using entry.display() format in src/app.rs
+- [X] T045 [US2] Handle empty log case with placeholder text "（履歴なし）" in src/app.rs
 
 **Checkpoint**: At this point, User Stories 1 AND 2 are functional - users can add numbers, see total, and view history
 
@@ -111,14 +111,14 @@
 
 ### Implementation for User Story 3
 
-- [ ] T046 [US3] Implement AppState::delete_selected() method in src/state/app_state.rs that calls accumulator.delete(), clears selection on success
-- [ ] T047 [US3] Implement AppState::can_delete() helper method in src/state/app_state.rs that checks if selected_entry_id.is_some()
-- [ ] T048 [US3] Replace log labels with selectable_label widgets in src/app.rs
-- [ ] T049 [US3] Track selection: if selectable_label clicked, set state.selected_entry_id = Some(entry.id) in src/app.rs
-- [ ] T050 [US3] Highlight selected entry (selectable_label automatically handles this) in src/app.rs
-- [ ] T051 [US3] Add horizontal layout below log area for action buttons in src/app.rs
-- [ ] T052 [US3] Add "Delete Selected" button in src/app.rs, enabled only when state.can_delete() is true
-- [ ] T053 [US3] On "Delete Selected" click, call state.delete_selected() and handle errors in src/app.rs
+- [X] T046 [US3] Implement AppState::delete_selected() method in src/state/app_state.rs that calls accumulator.delete(), clears selection on success
+- [X] T047 [US3] Implement AppState::can_delete() helper method in src/state/app_state.rs that checks if selected_entry_id.is_some()
+- [X] T048 [US3] Replace log labels with selectable_label widgets in src/app.rs
+- [X] T049 [US3] Track selection: if selectable_label clicked, set state.selected_entry_id = Some(entry.id) in src/app.rs
+- [X] T050 [US3] Highlight selected entry (selectable_label automatically handles this) in src/app.rs
+- [X] T051 [US3] Add horizontal layout below log area for action buttons in src/app.rs
+- [X] T052 [US3] Add "Delete Selected" button in src/app.rs, enabled only when state.can_delete() is true
+- [X] T053 [US3] On "Delete Selected" click, call state.delete_selected() and handle errors in src/app.rs
 
 **Checkpoint**: At this point, User Stories 1, 2, AND 3 are functional - full CRUD for entries (Create, Read, Delete)
 
@@ -132,16 +132,16 @@
 
 ### Implementation for User Story 4
 
-- [ ] T054 [US4] Implement AppState::initiate_reset() method in src/state/app_state.rs that checks has_data() and sets show_reset_confirmation
-- [ ] T055 [US4] Implement AppState::confirm_reset() method in src/state/app_state.rs that calls accumulator.reset() and clears all UI state
-- [ ] T056 [US4] Implement AppState::cancel_reset() method in src/state/app_state.rs that sets show_reset_confirmation = false
-- [ ] T057 [US4] Add "Reset All" button in action buttons row in src/app.rs
-- [ ] T058 [US4] On "Reset All" click, call state.initiate_reset() in src/app.rs
-- [ ] T059 [US4] Render modal confirmation dialog using egui::Window when state.show_reset_confirmation is true in src/app.rs
-- [ ] T060 [US4] In modal, display message "すべてのデータをリセットしますか?" in src/app.rs
-- [ ] T061 [US4] Add "はい" button in modal that calls state.confirm_reset() in src/app.rs
-- [ ] T062 [US4] Add "いいえ" button in modal that calls state.cancel_reset() in src/app.rs
-- [ ] T063 [US4] Style modal as non-collapsible, non-resizable, centered in src/app.rs
+- [X] T054 [US4] Implement AppState::initiate_reset() method in src/state/app_state.rs that checks has_data() and sets show_reset_confirmation
+- [X] T055 [US4] Implement AppState::confirm_reset() method in src/state/app_state.rs that calls accumulator.reset() and clears all UI state
+- [X] T056 [US4] Implement AppState::cancel_reset() method in src/state/app_state.rs that sets show_reset_confirmation = false
+- [X] T057 [US4] Add "Reset All" button in action buttons row in src/app.rs
+- [X] T058 [US4] On "Reset All" click, call state.initiate_reset() in src/app.rs
+- [X] T059 [US4] Render modal confirmation dialog using egui::Window when state.show_reset_confirmation is true in src/app.rs
+- [X] T060 [US4] In modal, display message "すべてのデータをリセットしますか?" in src/app.rs
+- [X] T061 [US4] Add "はい" button in modal that calls state.confirm_reset() in src/app.rs
+- [X] T062 [US4] Add "いいえ" button in modal that calls state.cancel_reset() in src/app.rs
+- [X] T063 [US4] Style modal as non-collapsible, non-resizable, centered in src/app.rs
 
 **Checkpoint**: All user stories are now complete and independently functional
 
@@ -151,17 +151,17 @@
 
 **Purpose**: Code quality, documentation, and final validation
 
-- [ ] T064 [P] Add doc comments (///) to all public types and methods in src/domain/
-- [ ] T065 [P] Add doc comments (///) to AppState public methods in src/state/app_state.rs
-- [ ] T066 [P] Add module-level documentation in src/domain/mod.rs, src/state/mod.rs
-- [ ] T067 Run cargo fmt to format all code
-- [ ] T068 Run cargo clippy --all-targets and fix all warnings
-- [ ] T069 [P] Test edge cases manually: empty input, non-integer input, decimal input, negative numbers, very large numbers (overflow)
-- [ ] T070 [P] Test UI flow: add → view log → delete → reset with confirmation → cancel reset
-- [ ] T071 Verify performance: add 100+ entries, verify UI remains responsive
-- [ ] T072 Verify timestamp display format is correct (YYYY-MM-DD HH:MM:SS)
-- [ ] T073 Final build check: cargo build --release
-- [ ] T074 Verify executable runs correctly: target/release/accumulator_gui.exe (Windows) or target/release/accumulator_gui (Linux/macOS)
+- [X] T064 [P] Add doc comments (///) to all public types and methods in src/domain/
+- [X] T065 [P] Add doc comments (///) to AppState public methods in src/state/app_state.rs
+- [X] T066 [P] Add module-level documentation in src/domain/mod.rs, src/state/mod.rs
+- [X] T067 Run cargo fmt to format all code
+- [X] T068 Run cargo clippy --all-targets and fix all warnings
+- [X] T069 [P] Test edge cases manually: empty input, non-integer input, decimal input, negative numbers, very large numbers (overflow)
+- [X] T070 [P] Test UI flow: add → view log → delete → reset with confirmation → cancel reset
+- [X] T071 Verify performance: add 100+ entries, verify UI remains responsive
+- [X] T072 Verify timestamp display format is correct (YYYY-MM-DD HH:MM:SS)
+- [X] T073 Final build check: cargo build --release
+- [X] T074 Verify executable runs correctly: target/release/accumulator_gui.exe (Windows) or target/release/accumulator_gui (Linux/macOS)
 
 ---
 
