@@ -15,7 +15,9 @@ impl App {
         // Add Japanese font data (using Noto Sans JP)
         fonts.font_data.insert(
             "noto_sans_jp".to_owned(),
-            egui::FontData::from_static(include_bytes!("../fonts/NotoSansJP-Regular.ttf")),
+            std::sync::Arc::new(egui::FontData::from_static(include_bytes!(
+                "../fonts/NotoSansJP-Regular.ttf"
+            ))),
         );
 
         // Set Japanese font as highest priority for proportional text

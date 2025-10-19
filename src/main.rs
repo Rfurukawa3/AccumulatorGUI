@@ -10,5 +10,9 @@ fn main() -> Result<(), eframe::Error> {
         ..Default::default()
     };
 
-    eframe::run_native("数値加算器", options, Box::new(|cc| Box::new(App::new(cc))))
+    eframe::run_native(
+        "数値加算器",
+        options,
+        Box::new(|cc| Ok(Box::new(App::new(cc)))),
+    )
 }

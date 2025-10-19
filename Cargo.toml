@@ -4,6 +4,6 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-egui = "0.27"
-eframe = { version = "0.27", default-features = true, features = ["default_fonts"] }
+egui = "0.33"
+eframe = { version = "0.33", default-features = true, features = ["default_fonts"] }
 chrono = "0.4"
