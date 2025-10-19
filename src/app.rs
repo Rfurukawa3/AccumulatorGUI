@@ -8,7 +8,32 @@ pub struct App {
 
 impl App {
     /// Creates a new App with initialized state
-    pub fn new(_cc: &eframe::CreationContext<'_>) -> Self {
+    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
+        // Setup Japanese font support
+        let mut fonts = egui::FontDefinitions::default();
+
+        // Add Japanese font data (using Noto Sans JP)
+        fonts.font_data.insert(
+            "noto_sans_jp".to_owned(),
+            egui::FontData::from_static(include_bytes!("../fonts/NotoSansJP-Regular.ttf")),
+        );
+
+        // Set Japanese font as highest priority for proportional text
+        fonts
+            .families
+            .entry(egui::FontFamily::Proportional)
+            .or_default()
+            .insert(0, "noto_sans_jp".to_owned());
+
+        // Set Japanese font as highest priority for monospace text
+        fonts
+            .families
+            .entry(egui::FontFamily::Monospace)
+            .or_default()
+            .insert(0, "noto_sans_jp".to_owned());
+
+        cc.egui_ctx.set_fonts(fonts);
+
         Self {
             state: AppState::new(),
         }
@@ -20,7 +45,7 @@ impl eframe::App for App {
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.vertical(|ui| {
                 // Heading
-                ui.heading("数値加算器 (Accumulator)");
+                ui.heading("数値加算器");
                 ui.add_space(8.0);
                 ui.separator();
                 ui.add_space(16.0);
